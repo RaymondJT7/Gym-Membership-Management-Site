@@ -1,0 +1,222 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap");
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #101612;
+  color: #edf2ed;
+  font-family: "DM Sans", sans-serif;
+}
+button {
+  background: #b8f36e;
+  color: #14200e;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+input,
+select {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  padding: 11px;
+  background: #111a14;
+  border: 1px solid #354438;
+  border-radius: 7px;
+  color: #edf2ed;
+}
+label {
+  font-size: 13px;
+  color: #b9c6ba;
+}
+.layout {
+  min-height: 100vh;
+}
+.layout aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 230px;
+  background: #18211b;
+  border-right: 1px solid #304034;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+}
+.layout aside h2 {
+  font-size: 18px;
+}
+.layout aside h2 svg {
+  vertical-align: middle;
+  color: #b8f36e;
+}
+.layout aside h2 span {
+  color: #b8f36e;
+}
+.layout nav {
+  display: grid;
+  gap: 8px;
+  margin-top: 30px;
+}
+.layout nav a,
+.logout {
+  color: #b7c4b9;
+  text-decoration: none;
+  padding: 12px;
+  border-radius: 8px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: transparent;
+}
+.layout nav a:hover {
+  background: #2b3a2c;
+  color: #c5f48e;
+}
+.logout {
+  margin-top: auto;
+}
+.layout main {
+  margin-left: 230px;
+  padding: 0 34px 40px;
+  max-width: 1500px;
+}
+.layout header {
+  height: 65px;
+  border-bottom: 1px solid #2d3a30;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #9cab9e;
+}
+.layout header span {
+  margin-left: auto;
+  color: #b8f36e;
+}
+.title {
+  padding: 30px 0 20px;
+}
+.title small {
+  color: #b8f36e;
+  letter-spacing: 2px;
+}
+.title h1 {
+  font-size: 30px;
+  margin: 8px 0;
+}
+.title p {
+  color: #98a69a;
+  margin: 0;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 18px 0;
+}
+.cards article,
+article {
+  background: #19231c;
+  border: 1px solid #304034;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 16px 0;
+}
+.cards small {
+  color: #9caa9f;
+}
+.cards h2 {
+  font-size: 27px;
+  margin: 12px 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+td,
+th {
+  text-align: left;
+  padding: 13px;
+  border-bottom: 1px solid #304034;
+}
+th {
+  color: #99a79b;
+}
+td small {
+  display: block;
+  color: #98a69a;
+  margin-top: 4px;
+}
+.login {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(ellipse, #263a29, #101612 70%);
+}
+.loginbox {
+  width: min(420px, 100%);
+  padding: 35px;
+  background: #19231c;
+  border: 1px solid #354438;
+  border-radius: 18px;
+}
+.loginbox > svg {
+  color: #b8f36e;
+  width: 40px;
+  height: 40px;
+}
+.loginbox small {
+  display: block;
+  color: #b8f36e;
+  letter-spacing: 1.5px;
+  margin-top: 16px;
+}
+.loginbox p {
+  color: #99a79b;
+}
+.loginbox form {
+  display: grid;
+  gap: 15px;
+  margin: 25px 0;
+}
+.error {
+  color: #ffaaa0;
+}
+.good {
+  color: #c6f58f;
+}
+
+@media (max-width: 760px) {
+  .layout aside {
+    position: static;
+    width: auto;
+    height: auto;
+  }
+  .layout nav {
+    grid-template-columns: repeat(3, 1fr);
+    margin: 10px 0;
+  }
+  .layout .logout {
+    margin-top: 0;
+  }
+  .layout main {
+    margin: 0;
+    padding: 0 15px;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
