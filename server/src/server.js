@@ -18,7 +18,16 @@ import {
 dotenv.config();
 const app = express();
 app.use(helmet());
-app.use(cors({ origin: process.env.CLIENT_ORIGIN || "http://localhost:5173" }));
+const allowedOrigins = [
+  "http://localhost:5173",
+  process.env.CLIENT_ORIGIN,
+].filter(Boolean);
+
+app.use(
+  cors({
+    origin: allowedOrigins,
+  })
+);
 app.use(express.json());
 const wrap = (f) => (q, s, n) => Promise.resolve(f(q, s, n)).catch(n);
 const token = (p) =>

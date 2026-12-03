@@ -11,3 +11,5 @@ client/dist/
 
 .DS_Store
 *.log
+
+server/migration-data/

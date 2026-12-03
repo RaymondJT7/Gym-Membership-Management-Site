@@ -1,52 +1,121 @@
 # Gym Membership Manager
 
-Starter application: React + Vite frontend, Express API, and SQL Server Express database using Windows Authentication.
+## About the project
 
-## Requirements
+This is my Gym Membership Manager project. I created it to help a gym manage its members and keep track of their memberships and payments.
 
-- Windows 10/11, 64-bit
-- Node.js 22 or newer
-- SQL Server Express and the `GymMembershipManager` database
-- Microsoft ODBC Driver 18 for SQL Server
+The system has an admin side where the gym can register members, manage membership plans, record payments, renew memberships and check members in.
 
-## 1. Configure the database
+Members can also create their own accounts and log in to view their membership details, payment history and visit history.
 
-1. Open `server/.env.example` and make a copy named `server/.env`.
-2. Confirm `DB_SERVER` matches the Server name shown in SSMS (the default in this file is `localhost\\SQLEXPRESS`).
-3. Confirm `DB_DATABASE` matches your database name.
-4. Keep `DB_DRIVER=ODBC Driver 18 for SQL Server` and `DB_TRUST_CERT=true` for a local development database.
-5. No DB_USER or DB_PASSWORD is needed. The app uses the Windows account running Node.js.
-6. Replace `JWT_SECRET` with a long random value.
+## What I used
 
-## 2. Install dependencies
+- React and Vite for the frontend.
+- Node.js and Express for the backend.
+- Microsoft SQL Server for the database.
+- JavaScript for the application.
+- Windows Authentication to connect to SQL Server.
 
-Open Command Prompt in this project folder and run:
+## What the system can do
+
+- Admin login.
+- Register new gym members.
+- Create member accounts using a registration code.
+- View and manage members.
+- Manage monthly, quarterly and annual membership plans.
+- Record payments.
+- Renew memberships.
+- Check members into the gym.
+- Prevent members with expired memberships from checking in.
+- View membership expiry alerts.
+- View dashboard information and gym statistics.
+- Allow members to log in and view their own information.
+
+## What you need to run the project
+
+Before running the application, make sure you have:
+
+- Windows 10 or Windows 11.
+- Node.js version 22 or newer.
+- SQL Server Express.
+- SQL Server Management Studio (SSMS).
+- Microsoft ODBC Driver 18 for SQL Server.
+
+## Setting up the database
+
+1. Open SQL Server Management Studio.
+2. Connect to your SQL Server using Windows Authentication.
+3. Make sure the database named `GymMembershipManager` exists.
+4. Open the `server` folder in the project.
+5. Make a copy of `.env.example` and rename the copy to `.env`.
+6. Check that the database settings match your SQL Server setup.
+
+For my setup, the server name is `RAYMOND_LAPTOP` and the database name is `GymMembershipManager`.
+
+The application uses Windows Authentication, so I do not need to enter a SQL username and password.
+
+Make sure you also set your own long, random `JWT_SECRET` value in the `.env` file.
+
+## Installing the project
+
+Open a terminal in the main Gym Membership Manager folder and run:
 
 ```bash
 npm run install:all
 ```
 
-## 3. Start the app
+This installs the packages needed by the application.
+
+## Running the application
+
+Open a terminal in the main project folder and run:
 
 ```bash
 npm run dev
 ```
 
-Open http://localhost:5173. API health check: http://localhost:5000/api/health.
+Once the application has started, open this address in your browser:
 
-## 4. Create the first admin
+http://localhost:5173
 
-Send a POST request to `/api/setup/admin` with JSON:
+The backend API runs on:
 
-```json
-{ "email": "admin@example.com", "password": "Choose-a-long-password" }
+http://localhost:5000
+
+You can also check whether the backend and database are connected by opening:
+
+http://localhost:5000/api/health
+
+## Admin account
+
+The first admin account can be created using the `/api/setup/admin` endpoint when the Profiles table is still empty.
+
+This setup option automatically closes once an account has been created.
+
+For my development database, the admin account has already been created.
+
+## Running the automated tests
+
+I added automated tests using the built-in Node.js test runner.
+
+To run the tests:
+
+1. Open a terminal.
+2. Change into the `server` folder.
+3. Run:
+
+```bash
+node --test
 ```
 
-This setup route only works while the Profiles table is empty.
+The project currently has 16 automated tests covering things like email validation, passwords, membership plans, registration codes, membership expiry and membership alerts.
 
 ## Troubleshooting
 
-- If the ODBC driver cannot be found, install **Microsoft ODBC Driver 18 for SQL Server** (64-bit), then restart the terminal.
-- If the server cannot be found, copy the exact Server name from the SSMS connection dialog into `DB_SERVER`.
-- The Windows account running the app must have permission to access the database. In SSMS, check that the same Windows login has a database user and appropriate permissions.
-- Do not put SQL credentials in `.env`; this project uses Windows Authentication.
+- If the database does not connect, check that the SQL Server service is running.
+- Make sure the server name in `.env` matches the one you use in SSMS.
+- If the ODBC driver cannot be found, check that Microsoft ODBC Driver 18 is installed.
+- If you get a database permission error, check that your Windows account has access to the database.
+- If the application does not start, check that the required packages have been installed.
+- Do not share your `.env` file because it contains your application's secret settings.
+
